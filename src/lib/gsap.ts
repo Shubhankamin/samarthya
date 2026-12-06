@@ -5,8 +5,9 @@
  * here (never directly) so plugins are registered exactly once.
  */
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-export { gsap, useGSAP };
+export { gsap, ScrollTrigger, useGSAP };

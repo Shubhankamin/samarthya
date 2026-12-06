@@ -20,7 +20,7 @@ type AsButton = BaseProps &
 export type ButtonProps = AsLink | AsButton;
 
 const base =
-  "group/btn relative inline-flex items-center justify-center gap-3 font-sans text-small font-semibold uppercase tracking-[0.16em] transition-colors duration-(--duration-base) ease-out-quart disabled:pointer-events-none disabled:opacity-50";
+  "group/btn relative inline-flex shrink-0 items-center justify-center gap-3 whitespace-nowrap font-sans text-small font-semibold uppercase tracking-[0.16em] transition-colors duration-(--duration-base) ease-out-quart disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   // Solid champagne gold — reserve for the single primary action per view.

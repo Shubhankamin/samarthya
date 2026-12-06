@@ -27,7 +27,7 @@ function detectCapability(): Capability {
 }
 
 /**
- * Progressive 3D layer for the hero visual. The static SVG ribbon (rendered by
+ * Progressive 3D layer for the hero visual. The static SVG illustration (rendered by
  * the server) stays visible until the scene reports ready; it remains the
  * fallback for reduced motion, missing WebGL and low-power devices.
  */

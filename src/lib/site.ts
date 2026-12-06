@@ -16,6 +16,7 @@ export const site = {
   /** Production URL — set NEXT_PUBLIC_SITE_URL once the domain is known. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_IN",
+  copyrightYear: 2026,
 } as const;
 
 export type NavItem = { label: string; href: `#${string}` };

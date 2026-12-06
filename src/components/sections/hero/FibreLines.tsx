@@ -1,5 +1,5 @@
 /**
- * Hairline curves evoking coconut fibre strands. Deterministic geometry
+ * Hairline curves evoking coir (coconut fibre) strands. Deterministic geometry
  * (no randomness) so server and client markup always match.
  */
 
@@ -25,17 +25,22 @@ export function FibreLines({ className }: { className?: string }) {
       fill="none"
     >
       <defs>
-        <linearGradient id="fibre-fade" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#c6a477" stopOpacity="0" />
-          <stop offset="0.45" stopColor="#c6a477" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#c6a477" stopOpacity="0.05" />
+        <linearGradient id="fibre-coir" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#dcc09a" stopOpacity="0" />
+          <stop offset="0.45" stopColor="#dcc09a" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#dcc09a" stopOpacity="0.05" />
+        </linearGradient>
+        <linearGradient id="fibre-husk" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#a8754a" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#a8754a" stopOpacity="0.6" />
+          <stop offset="1" stopColor="#a8754a" stopOpacity="0.05" />
         </linearGradient>
       </defs>
       {Array.from({ length: STRANDS }, (_, i) => (
         <path
           key={i}
           d={strand(i)}
-          stroke="url(#fibre-fade)"
+          stroke={i % 3 === 1 ? "url(#fibre-husk)" : "url(#fibre-coir)"}
           strokeWidth={i % 4 === 0 ? 0.9 : 0.5}
           opacity={0.25 + (i % 3) * 0.12}
           vectorEffect="non-scaling-stroke"
