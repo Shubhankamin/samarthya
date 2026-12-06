@@ -1,10 +1,14 @@
+import type { ComponentPropsWithoutRef } from "react";
+import { HeroCanvas } from "@/components/three/HeroCanvas";
+import { cn } from "@/lib/cn";
+
 /**
  * Static layered-ribbon composition for the hero.
  *
  * Inspired by the flowing, layered construction of the Samarthya mark — it is
  * an abstract brand visual, NOT a reproduction of the logo. In Phase 3 the
- * React Three Fiber centrepiece renders above this; the SVG remains as the
- * fallback for reduced motion, no-WebGL and while the 3D scene loads.
+ * React Three Fiber centrepiece (HeroCanvas) fades in above this; the SVG
+ * remains as the fallback for reduced motion, no-WebGL and while loading.
  */
 
 const LAYERS = 7;
@@ -27,13 +31,20 @@ function band(i: number): string {
   return `${top} ${bottom}`;
 }
 
-export function HeroVisual({ className }: { className?: string }) {
-  return (
-    <div aria-hidden className={className}>
-      {/* Soft champagne aura */}
-      <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(closest-side,rgb(198_164_119/0.22),rgb(198_164_119/0.06)_55%,transparent)] blur-2xl" />
+type HeroVisualProps = ComponentPropsWithoutRef<"div">;
 
-      <svg viewBox="0 0 620 620" className="relative size-full" fill="none">
+export function HeroVisual({ className, ...props }: HeroVisualProps) {
+  return (
+    <div aria-hidden data-hero-visual className={cn("group/visual", className)} {...props}>
+      <div data-hero="visual" className="absolute inset-0">
+      {/* Soft champagne aura */}
+      <div data-hero="aura" className="absolute inset-[8%] rounded-full bg-[radial-gradient(closest-side,rgb(198_164_119/0.22),rgb(198_164_119/0.06)_55%,transparent)] blur-2xl" />
+
+      <svg
+        viewBox="0 0 620 620"
+        fill="none"
+        className="relative size-full transition-opacity duration-[1.6s] ease-out group-data-[3d=ready]/visual:opacity-0"
+      >
         <defs>
           <linearGradient id="ribbon-face" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#8e714c" />
@@ -64,6 +75,12 @@ export function HeroVisual({ className }: { className?: string }) {
           );
         })}
       </svg>
+
+      {/* Progressive 3D layer — fades in over the SVG once ready */}
+      <div className="absolute -inset-x-[8%] inset-y-0 opacity-0 transition-opacity duration-[1.6s] ease-out group-data-[3d=ready]/visual:opacity-100">
+        <HeroCanvas />
+      </div>
+      </div>
     </div>
   );
 }

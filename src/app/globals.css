@@ -235,6 +235,28 @@
 }
 
 /* ==========================================================================
+   Intro failsafe — hides the intro overlay if JavaScript never takes over
+   (IntroLoader removes this class as soon as GSAP starts).
+   ========================================================================== */
+
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.intro-failsafe {
+  animation: intro-failsafe 0.6s ease 3s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-failsafe {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    Reduced motion — animation code must also check this preference;
    this is the CSS-level safety net.
    ========================================================================== */

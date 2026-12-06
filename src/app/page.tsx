@@ -1,3 +1,4 @@
+import { IntroLoader } from "@/components/animations/IntroLoader";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { SectionStub } from "@/components/sections/SectionStub";
@@ -5,6 +6,7 @@ import { SectionStub } from "@/components/sections/SectionStub";
 export default function Home() {
   return (
     <>
+      <IntroLoader />
       <Navbar />
       <main id="main">
         <Hero />
