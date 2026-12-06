@@ -29,6 +29,15 @@ const swatches = [
     ["gold-500", "bg-gold-500"],
     ["gold-600", "bg-gold-600"],
   ] },
+  { group: "Husk", items: [
+    ["husk-800", "bg-husk-800"],
+    ["husk-700", "bg-husk-700"],
+    ["husk-600", "bg-husk-600"],
+    ["husk-500 · husk", "bg-husk-500"],
+    ["husk-400", "bg-husk-400"],
+    ["husk-300", "bg-husk-300"],
+    ["husk-200 · coir", "bg-husk-200"],
+  ] },
   { group: "Ivory", items: [
     ["ivory-50", "bg-ivory-50"],
     ["ivory-100 · brand", "bg-ivory-100"],

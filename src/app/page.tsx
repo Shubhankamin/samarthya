@@ -1,21 +1,31 @@
-import { Container } from "@/components/ui/Container";
-import { site } from "@/lib/site";
+import { IntroLoader } from "@/components/animations/IntroLoader";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { About } from "@/components/sections/About";
+import { Contact } from "@/components/sections/Contact";
+import { Growth } from "@/components/sections/Growth";
+import { Hero } from "@/components/sections/Hero";
+import { Materials } from "@/components/sections/Materials";
+import { Process } from "@/components/sections/Process";
+import { ProductShowcase } from "@/components/sections/ProductShowcase";
+import { Solutions } from "@/components/sections/Solutions";
 
-/**
- * Temporary holding page — replaced by the full homepage in Phase 2.
- * Design tokens and UI primitives can be reviewed at /design-system.
- */
 export default function Home() {
   return (
-    <main id="main" className="relative flex min-h-dvh items-center">
-      <div aria-hidden className="grain absolute inset-0" />
-      <Container className="relative flex flex-col gap-8">
-        <p className="eyebrow text-gold-400">{site.tagline.join(" · ")}</p>
-        <h1 className="text-display">
-          <span className="text-metallic">{site.name}</span>
-        </h1>
-        <p className="max-w-copy text-lead text-ink-muted">{site.description}</p>
-      </Container>
-    </main>
+    <>
+      <IntroLoader />
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <About />
+        <Materials />
+        <ProductShowcase />
+        <Solutions />
+        <Process />
+        <Growth />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
