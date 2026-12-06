@@ -1,21 +1,20 @@
-import { Container } from "@/components/ui/Container";
-import { site } from "@/lib/site";
+import { Navbar } from "@/components/layout/Navbar";
+import { Hero } from "@/components/sections/Hero";
+import { SectionStub } from "@/components/sections/SectionStub";
 
-/**
- * Temporary holding page — replaced by the full homepage in Phase 2.
- * Design tokens and UI primitives can be reviewed at /design-system.
- */
 export default function Home() {
   return (
-    <main id="main" className="relative flex min-h-dvh items-center">
-      <div aria-hidden className="grain absolute inset-0" />
-      <Container className="relative flex flex-col gap-8">
-        <p className="eyebrow text-gold-400">{site.tagline.join(" · ")}</p>
-        <h1 className="text-display">
-          <span className="text-metallic">{site.name}</span>
-        </h1>
-        <p className="max-w-copy text-lead text-ink-muted">{site.description}</p>
-      </Container>
-    </main>
+    <>
+      <Navbar />
+      <main id="main">
+        <Hero />
+        {/* Temporary stubs — replaced section by section in Phase 4 */}
+        <SectionStub id="about" index="01" eyebrow="About" title="About Samarthya" />
+        <SectionStub id="materials" index="02" eyebrow="Materials" title="Coconut-derived materials" />
+        <SectionStub id="solutions" index="03" eyebrow="Solutions" title="Applications" />
+        <SectionStub id="growth" index="04" eyebrow="Growth" title="Growth & sustainability" />
+        <SectionStub id="contact" index="05" eyebrow="Contact" title="Let's create value from nature" />
+      </main>
+    </>
   );
 }

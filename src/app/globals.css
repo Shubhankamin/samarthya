@@ -56,6 +56,9 @@
   --text-display: clamp(3.25rem, 1.6rem + 7vw, 9.5rem);
   --text-display--line-height: 0.92;
   --text-display--letter-spacing: -0.02em;
+  --text-hero: clamp(3rem, 1.4rem + 5.4vw, 7.25rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.02em;
   --text-h1: clamp(2.75rem, 1.7rem + 4.4vw, 6.25rem);
   --text-h1--line-height: 0.98;
   --text-h1--letter-spacing: -0.015em;
@@ -177,6 +180,15 @@
     background-color: var(--color-canvas);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    /* Fixed header offset for anchor targets */
+    scroll-padding-top: 5rem;
+  }
+
+  /* Native smooth anchor scrolling — superseded by Lenis in Phase 5 */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
